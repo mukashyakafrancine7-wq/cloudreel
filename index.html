@@ -1,72 +1,123 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Video Studio</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b10">
+<title>CloudReel — AI Video Workspace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-  * { box-sizing: border-box; }
-  body { margin: 0; font-family: system-ui, sans-serif; background: #0e0e12; color: #f2f2f5; }
-  header { padding: 20px 24px; font-size: 22px; font-weight: 700; border-bottom: 1px solid #25252d; }
-  main { max-width: 960px; margin: 0 auto; padding: 24px; }
-  .panel { background: #17171d; border: 1px solid #25252d; border-radius: 14px; padding: 20px; }
-  textarea { width: 100%; height: 110px; background: #0e0e12; color: inherit; border: 1px solid #33333d; border-radius: 10px; padding: 12px; font-size: 16px; resize: vertical; }
-  .row { display: flex; gap: 12px; margin-top: 14px; flex-wrap: wrap; align-items: center; }
-  select, button { font-size: 16px; padding: 10px 14px; border-radius: 10px; border: 1px solid #33333d; background: #0e0e12; color: inherit; }
-  button { background: #7c5cff; border: none; font-weight: 600; cursor: pointer; }
-  button:disabled { opacity: 0.5; cursor: wait; }
-  h2 { margin: 28px 0 12px; font-size: 18px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
-  .card { background: #17171d; border: 1px solid #25252d; border-radius: 12px; overflow: hidden; }
-  .thumb { aspect-ratio: 16/9; background: linear-gradient(135deg, #2a2350, #12121a); display: flex; align-items: center; justify-content: center; font-size: 14px; color: #a9a9b8; }
-  .meta { padding: 10px 12px; font-size: 14px; color: #c9c9d6; }
+:root{--bg:#090b10;--panel:#10141d;--panel2:#151b26;--line:#252d3b;--text:#f4f6fb;--muted:#929bad;--lime:#c9f36a;--purple:#9b8cff;--cyan:#73d8e8;--red:#ff806e;--radius:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 "DM Sans",sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--lime);outline-offset:3px}a{color:inherit;text-decoration:none}
+.shell{min-height:100vh;display:grid;grid-template-columns:250px 1fr}.sidebar{position:sticky;top:0;height:100vh;padding:25px 17px;border-right:1px solid var(--line);background:#0c0f16;display:flex;flex-direction:column;gap:28px}.logo{font:700 25px "Space Grotesk";letter-spacing:-1.4px;padding:0 10px}.logo span{color:var(--lime)}.workspace{margin:0 9px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);display:flex;align-items:center;gap:10px}.avatar{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#c9f36a,#73d8e8);color:#10140d;display:grid;place-items:center;font-weight:800}.workspace small{display:block;color:var(--muted);font-size:11px}.navlabel{padding:0 12px;color:#667083;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#aab2c1;text-align:left;padding:11px 13px;border-radius:11px;display:flex;gap:12px;align-items:center;font-weight:600}.nav button:hover,.nav button.active{background:#1a202c;color:white}.nav button.active{box-shadow:inset 2px 0 var(--lime)}.ico{width:19px;text-align:center;color:#aab2c1}.sidebottom{margin-top:auto}.usage{padding:15px;background:var(--panel);border:1px solid var(--line);border-radius:14px}.usage-top{display:flex;justify-content:space-between;font-size:12px}.usage-top b{color:var(--lime)}.track{height:5px;background:#293140;border-radius:10px;margin:11px 0 7px;overflow:hidden}.track i{display:block;width:28%;height:100%;background:var(--lime);border-radius:10px}.usage p{margin:0;color:var(--muted);font-size:11px}
+main{min-width:0}.topbar{height:72px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,4vw,54px);position:sticky;top:0;background:#090b10eF;backdrop-filter:blur(16px);z-index:5}.crumb{color:var(--muted);font-size:13px}.crumb b{color:white}.top-actions{display:flex;align-items:center;gap:10px}.credit{border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:8px 13px;font-size:12px;color:var(--muted)}.credit b{color:var(--lime)}.btn{border:1px solid var(--line);background:var(--panel2);color:white;border-radius:10px;padding:10px 15px;font-weight:700}.btn:hover{border-color:#68758a}.btn.primary{background:var(--lime);border-color:var(--lime);color:#11170a}.btn.primary:hover{filter:brightness(1.06)}.btn.ghost{background:transparent}.content{max-width:1300px;margin:auto;padding:42px clamp(20px,4vw,54px) 70px}.eyebrow{color:var(--lime);font-size:11px;letter-spacing:1.8px;text-transform:uppercase;font-weight:800}.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center;margin-bottom:38px}.hero h1{font:700 clamp(38px,5vw,65px)/1.02 "Space Grotesk";letter-spacing:-3px;margin:13px 0 15px;max-width:700px}.hero h1 span{color:var(--lime)}.hero p{color:var(--muted);font-size:16px;max-width:540px;margin:0}.hero-art{min-height:255px;border:1px solid #303b4b;border-radius:22px;overflow:hidden;position:relative;background:radial-gradient(circle at 70% 28%,#45406d 0,transparent 31%),radial-gradient(circle at 25% 80%,#244e58 0,transparent 38%),linear-gradient(135deg,#1b2432,#11151e)}.hero-art:before{content:"";position:absolute;inset:20px;border:1px solid #ffffff20;border-radius:15px}.orb{position:absolute;width:150px;height:150px;border-radius:50%;background:linear-gradient(135deg,#c9f36a,#73d8e8);filter:blur(1px);opacity:.9;right:22%;top:20%;box-shadow:0 0 90px #8fdc8b66}.art-label{position:absolute;left:38px;bottom:32px;font:600 20px "Space Grotesk"}.art-label small{display:block;font:12px "DM Sans";color:#c4ccda;margin-top:4px}.sectionhead{display:flex;align-items:end;justify-content:space-between;gap:20px;margin:0 0 16px}.sectionhead h2{font:600 22px "Space Grotesk";margin:0}.sectionhead p{margin:4px 0 0;color:var(--muted);font-size:13px}.studio{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(270px,.75fr);gap:18px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px}.fieldlabel{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;margin-bottom:9px}.hint{color:var(--muted);font-weight:400}.prompt{width:100%;min-height:140px;resize:vertical;border:1px solid #303949;border-radius:13px;background:#0b0f16;color:white;padding:15px;line-height:1.6}.prompt::placeholder{color:#667184}.prompt:focus{outline:none;border-color:#839d50}.examples{display:flex;flex-wrap:wrap;gap:7px;margin:11px 0 21px}.chip{border:1px solid var(--line);background:#141a24;color:#aeb7c6;border-radius:99px;padding:6px 10px;font-size:11px}.chip:hover{border-color:var(--lime);color:white}.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.control label{display:block;font-size:11px;color:var(--muted);margin-bottom:6px}.control select{width:100%;background:#0b0f16;border:1px solid #303949;border-radius:10px;color:white;padding:10px}.uploadrow{display:flex;gap:10px;align-items:center;margin-top:17px;flex-wrap:wrap}.upload{position:relative;overflow:hidden}.upload input{position:absolute;inset:0;opacity:0;cursor:pointer}.fileinfo{font-size:11px;color:var(--muted)}.actionrow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}.notice{font-size:11px;color:var(--muted);max-width:340px}.notice strong{color:#e5ebf5}.generate{padding:12px 22px;white-space:nowrap}.preview{display:flex;flex-direction:column;gap:13px}.previewbox{aspect-ratio:9/12;border:1px dashed #3b4658;border-radius:15px;background:radial-gradient(circle at 50% 40%,#293747,#111722 65%);display:grid;place-items:center;text-align:center;padding:20px;position:relative;overflow:hidden}.previewbox img{width:100%;height:100%;object-fit:contain;position:absolute;inset:0}.previewempty{position:relative;z-index:1}.previewempty .play{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#ffffff13;border:1px solid #ffffff28;margin:0 auto 12px;font-size:19px}.previewempty p{color:var(--muted);font-size:12px;margin:0}.previewempty b{display:block;margin-bottom:4px}.statusline{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}.statusline b{color:var(--lime)}.featuregrid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:30px}.feature{padding:17px;border:1px solid var(--line);border-radius:14px;background:#0e121a}.feature .symbol{font-size:19px}.feature h3{font:600 14px "Space Grotesk";margin:9px 0 4px}.feature p{font-size:12px;color:var(--muted);margin:0}.page{display:none}.page.active{display:block}.page-title{font:700 38px "Space Grotesk";letter-spacing:-1.5px;margin:0 0 8px}.page-sub{color:var(--muted);margin:0 0 25px}.empty{padding:55px 20px;text-align:center;border:1px dashed var(--line);border-radius:16px;color:var(--muted)}.empty b{display:block;color:white;margin-bottom:6px}.library-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}.libcard{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel)}.libthumb{aspect-ratio:16/10;background:linear-gradient(135deg,#26374a,#171b2b);display:grid;place-items:center;color:#aeb9ca;font-size:12px}.libbody{padding:13px}.libbody b{display:block;font-size:13px}.libbody small{color:var(--muted)}.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.plan{padding:22px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}.plan.featured{border-color:var(--lime);box-shadow:0 0 0 1px #c9f36622}.plan h3{font:600 18px "Space Grotesk";margin:0}.price{font:700 35px "Space Grotesk";margin:14px 0}.price small{font:400 12px "DM Sans";color:var(--muted)}.plan ul{padding-left:18px;color:var(--muted);font-size:13px;line-height:2}.plan button{width:100%;margin-top:10px}.modelgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}.modelcard{padding:22px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}.modelcard h3{font:600 20px "Space Grotesk";margin:0 0 8px}.modelcard p,.modelcard li{color:var(--muted);font-size:13px}.modelcard ul{padding-left:18px;line-height:1.9}.toast{position:fixed;right:22px;bottom:22px;background:#e8f7c5;color:#18210a;padding:12px 16px;border-radius:11px;font-size:13px;font-weight:700;box-shadow:0 12px 35px #0008;display:none;z-index:30}.toast.show{display:block}.mobilemenu{display:none}
+@media(max-width:980px){.shell{grid-template-columns:75px 1fr}.sidebar{padding:22px 10px;align-items:center}.logo{font-size:0;padding:0}.logo:after{content:"c";font:700 28px "Space Grotesk";color:var(--lime)}.workspace{padding:7px;margin:0}.workspace>div:not(.avatar),.navlabel,.nav button span:not(.ico),.usage{display:none}.nav{width:100%}.nav button{justify-content:center;padding:12px}.ico{font-size:17px}.hero{grid-template-columns:1fr}.hero-art{min-height:190px}.studio{grid-template-columns:1fr 260px}.plans{grid-template-columns:1fr 1fr}.plans .plan:last-child{grid-column:span 2}}
+@media(max-width:700px){.shell{display:block}.sidebar{position:fixed;z-index:10;top:auto;bottom:0;left:0;right:0;width:100%;height:66px;padding:7px 12px;border-right:0;border-top:1px solid var(--line);display:flex;flex-direction:row;justify-content:space-around;background:#0c0f16}.logo,.workspace,.sidebottom{display:none}.nav{display:flex;justify-content:space-around}.nav button{flex:1;display:grid;gap:1px;justify-items:center;padding:5px;font-size:9px}.nav button span:not(.ico){display:block!important}.ico{font-size:16px}.topbar{height:60px;padding:0 17px}.content{padding:28px 16px 95px}.hero h1{font-size:43px;letter-spacing:-2px}.hero-art{min-height:160px}.studio{grid-template-columns:1fr}.preview{display:none}.controls{grid-template-columns:1fr 1fr}.controls .control:last-child{grid-column:span 2}.featuregrid{grid-template-columns:1fr}.plans,.modelgrid{grid-template-columns:1fr}.plans .plan:last-child{grid-column:auto}.sectionhead{align-items:start;flex-direction:column}.actionrow{align-items:stretch;flex-direction:column}.generate{width:100%}.credit{display:none}}
 </style>
 </head>
 <body>
-<header>Video Studio</header>
+<div class="shell">
+<aside class="sidebar">
+  <div class="logo">cloud<span>lil</span></div>
+  <div class="workspace"><div class="avatar">C</div><div><b>Creator workspace</b><small>Free workspace</small></div></div>
+  <div class="navlabel">Workspace</div>
+  <nav class="nav">
+    <button class="active" data-page="create"><span class="ico">✦</span><span>Create video</span></button>
+    <button data-page="library"><span class="ico">▤</span><span>My library</span></button>
+    <button data-page="models"><span class="ico">◈</span><span>AI models</span></button>
+    <button data-page="pricing"><span class="ico">◇</span><span>Plans & credits</span></button>
+  </nav>
+  <div class="sidebottom"><div class="usage"><div class="usage-top"><span>Free credits</span><b>100 / 100</b></div><div class="track"><i></i></div><p>Connect a generation provider to activate usage.</p></div></div>
+</aside>
 <main>
-  <section class="panel">
-    <textarea id="prompt" placeholder="Describe your video..."></textarea>
-    <div class="row">
-      <select id="duration">
-        <option value="5">5 seconds</option>
-        <option value="10">10 seconds</option>
-        <option value="20">20 seconds</option>
-        <option value="45">45 seconds</option>
-      </select>
-      <select id="resolution">
-        <option>480p</option>
-        <option selected>720p</option>
-        <option>1080p</option>
-      </select>
-      <button id="go">Generate</button>
+<header class="topbar"><div class="crumb">Workspace <span> / </span> <b id="crumb">Create video</b></div><div class="top-actions"><div class="credit"><b>100</b> demo credits</div><button class="btn primary" data-go="pricing">View plans ↗</button></div></header>
+<div class="content">
+<section class="page active" id="page-create">
+  <div class="hero">
+    <div><div class="eyebrow">Your creative workspace</div><h1>Make your next idea <span>impossible to ignore.</span></h1><p>Shape a concept, choose your format, and prepare a production-ready video request in one focused workspace.</p></div>
+    <div class="hero-art"><div class="orb"></div><div class="art-label">Ideas into motion.<small>A cleaner way to create video.</small></div></div>
+  </div>
+  <div class="sectionhead"><div><h2>Video studio</h2><p>Set up your next video project.</p></div><span class="eyebrow">01 — Configure</span></div>
+  <div class="studio">
+    <div class="panel">
+      <div class="fieldlabel"><label for="prompt">Describe your video</label><span class="hint" id="count">0 / 1,200</span></div>
+      <textarea class="prompt" id="prompt" maxlength="1200" placeholder="Example: A cinematic aerial shot over Rwanda's green hills at golden hour. Slow camera movement, natural atmosphere, premium travel-film look..."></textarea>
+      <div class="examples">
+        <button class="chip" data-example="A cinematic aerial journey over Rwanda's green hills at golden hour, premium travel commercial, smooth drone movement.">Rwanda travel film</button>
+        <button class="chip" data-example="A premium product commercial on a minimal studio set, dramatic soft lighting, elegant camera movement.">Product commercial</button>
+        <button class="chip" data-example="A whimsical animated world with colorful landscapes, expressive characters and a joyful cinematic atmosphere.">Animated story</button>
+      </div>
+      <div class="controls">
+        <div class="control"><label for="model">Model</label><select id="model"><option value="HappyWan">HappyWan</option><option value="HappyWan Prime">HappyWan Prime</option></select></div>
+        <div class="control"><label for="duration">Duration</label><select id="duration"><option value="5">5 seconds</option><option value="10" selected>10 seconds</option><option value="20">20 seconds</option><option value="45">45 seconds</option></select></div>
+        <div class="control"><label for="ratio">Aspect ratio</label><select id="ratio"><option>16:9</option><option>9:16</option><option>1:1</option></select></div>
+        <div class="control"><label for="quality">Resolution</label><select id="quality"><option>480p</option><option selected>720p</option><option>1080p</option></select></div>
+        <div class="control"><label for="style">Visual style</label><select id="style"><option>Cinematic</option><option>Photorealistic</option><option>3D animation</option><option>Commercial</option><option>Documentary</option></select></div>
+        <div class="control"><label for="sound">Audio direction</label><select id="sound"><option>Natural sound</option><option>Music-led</option><option>Dialogue</option><option>Silent</option></select></div>
+      </div>
+      <div class="uploadrow"><label class="btn upload">＋ Add reference image<input type="file" id="image" accept="image/png,image/jpeg,image/webp"></label><span class="fileinfo" id="fileinfo">Optional · JPG, PNG or WebP</span></div>
+      <div class="actionrow"><div class="notice"><strong>Generation is not connected yet.</strong> Your settings can be prepared, but a real video requires an API provider and server-side integration.</div><button class="btn primary generate" id="generate">Prepare video request ↗</button></div>
     </div>
-  </section>
-
-  <h2>Your videos</h2>
-  <div class="grid" id="grid"></div>
+    <aside class="panel preview">
+      <div class="fieldlabel"><span>Reference preview</span><span class="hint">LIVE</span></div>
+      <div class="previewbox" id="previewbox"><div class="previewempty"><div class="play">▶</div><b>Your visual starts here</b><p>Add a reference image to preview it in this frame.</p></div></div>
+      <div class="statusline"><span>Project status</span><b>Draft</b></div>
+      <div class="statusline"><span>Estimated settings</span><span id="summary">10 sec · 16:9 · 720p</span></div>
+    </aside>
+  </div>
+  <div class="featuregrid">
+    <div class="feature"><div class="symbol">✧</div><h3>Prompt workspace</h3><p>Build a clear creative brief before sending it to a video model.</p></div>
+    <div class="feature"><div class="symbol">▧</div><h3>Reference-led creation</h3><p>Attach an image to guide the look and feel of your project.</p></div>
+    <div class="feature"><div class="symbol">◷</div><h3>Project library</h3><p>Keep prepared briefs together and return to them later.</p></div>
+  </div>
+</section>
+<section class="page" id="page-library">
+  <h1 class="page-title">My library</h1><p class="page-sub">Your saved video briefs and project settings.</p>
+  <div id="library" class="library-list"><div class="empty" style="grid-column:1/-1"><b>No projects yet</b>Prepare a video request and save it here.</div></div>
+</section>
+<section class="page" id="page-models">
+  <h1 class="page-title">AI models</h1><p class="page-sub">Choose a model for your planned video workflow. Availability depends on your provider connection.</p>
+  <div class="modelgrid">
+    <div class="modelcard"><div class="eyebrow">General purpose</div><h3>HappyWan</h3><p>A proposed default model option for everyday video concepts.</p><ul><li>Text-to-video workflow</li><li>Multiple aspect ratios</li><li>Audio direction in the brief</li></ul><button class="btn" data-model="HappyWan">Use this model</button></div>
+    <div class="modelcard"><div class="eyebrow">Premium option</div><h3>HappyWan Prime</h3><p>A proposed premium option for projects that need a higher-end output path.</p><ul><li>Premium model selection</li><li>Higher-resolution workflow where supported</li><li>Advanced production brief</li></ul><button class="btn" data-model="HappyWan Prime">Use this model</button></div>
+  </div>
+  <p class="page-sub" style="margin-top:18px">These model labels are carried over from your original prototype. Confirm the actual provider, model IDs, output limits and pricing before launch.</p>
+</section>
+<section class="page" id="page-pricing">
+  <h1 class="page-title">Plans & credits</h1><p class="page-sub">Pricing layout concept. No payment provider or subscription is connected in this prototype.</p>
+  <div class="plans">
+    <div class="plan"><h3>Free</h3><div class="price">$0 <small>/ month</small></div><p class="page-sub">Explore the workspace.</p><ul><li>Prompt and project setup</li><li>Reference image preview</li><li>Save project briefs locally</li></ul><button class="btn" data-go="create">Current workspace</button></div>
+    <div class="plan featured"><div class="eyebrow">Creator favourite</div><h3>Creator</h3><div class="price">$19 <small>/ month</small></div><p class="page-sub">For regular content creators.</p><ul><li>Proposed monthly credit allowance</li><li>Higher output options</li><li>Priority generation queue</li></ul><button class="btn primary" id="creatorPlan">Coming after billing setup</button></div>
+    <div class="plan"><h3>Studio</h3><div class="price">$59 <small>/ month</small></div><p class="page-sub">For teams and production work.</p><ul><li>Proposed team workspace</li><li>Shared project library</li><li>Team billing and roles</li></ul><button class="btn" id="studioPlan">Coming after billing setup</button></div>
+  </div>
+</section>
+</div>
 </main>
-
+</div>
+<div class="toast" id="toast" role="status"></div>
 <script>
-  const grid = document.getElementById('grid');
-  const btn = document.getElementById('go');
-
-  btn.addEventListener('click', () => {
-    const prompt = document.getElementById('prompt').value.trim();
-    if (!prompt) return;
-    const dur = document.getElementById('duration').value;
-    const res = document.getElementById('resolution').value;
-
-    // Placeholder card. Step two replaces this with a real HappyWan call.
-    const card = document.createElement('div');
-    card.className = 'card';
-    card.innerHTML =
-      '<div class="thumb">Video will appear here</div>' +
-      '<div class="meta"></div>';
-    card.querySelector('.meta').textContent = prompt + ' (' + dur + 's, ' + res + ')';
-    grid.prepend(card);
-    document.getElementById('prompt').value = '';
-  });
+const $=id=>document.getElementById(id);
+let referenceUrl=null;
+let projects=[];
+function toast(message){const t=$('toast');t.textContent=message;t.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove('show'),2800)}
+function showPage(name){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+name));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===name));$('crumb').textContent=({create:'Create video',library:'My library',models:'AI models',pricing:'Plans & credits'})[name]||name;window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.go)));
+document.querySelectorAll('[data-example]').forEach(b=>b.addEventListener('click',()=>{$('prompt').value=b.dataset.example;updateCount();}));
+document.querySelectorAll('[data-model]').forEach(b=>b.addEventListener('click',()=>{$('model').value=b.dataset.model;showPage('create');toast(b.dataset.model+' selected')}));
+$('prompt').addEventListener('input',updateCount);
+function updateCount(){$('count').textContent=$('prompt').value.length+' / 1,200';updateSummary()}
+['duration','ratio','quality'].forEach(id=>$(id).addEventListener('change',updateSummary));
+function updateSummary(){$('summary').textContent=$('duration').value+' sec · '+$('ratio').value+' · '+$('quality').value}
+$('image').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;if(!/^image\/(png|jpeg|webp)$/.test(f.type)){toast('Please choose a JPG, PNG or WebP image.');e.target.value='';return}if(f.size>8*1024*1024){toast('Image must be smaller than 8 MB.');e.target.value='';return}if(referenceUrl)URL.revokeObjectURL(referenceUrl);referenceUrl=URL.createObjectURL(f);$('fileinfo').textContent=f.name+' · '+(f.size/1024/1024).toFixed(1)+' MB';$('previewbox').innerHTML='<img alt="Selected reference image" src="'+referenceUrl+'">';});
+$('generate').addEventListener('click',()=>{const prompt=$('prompt').value.trim();if(prompt.length<12){toast('Write a more detailed prompt first.');$('prompt').focus();return}const project={id:Date.now(),prompt,model:$('model').value,duration:$('duration').value,ratio:$('ratio').value,quality:$('quality').value,style:$('style').value,sound:$('sound').value,created:new Date().toLocaleString(),imageName:$('image').files[0]?.name||''};projects.unshift(project);try{localStorage.setItem('cloudreel-projects',JSON.stringify(projects))}catch(e){}renderLibrary();toast('Project brief saved. Video generation is not connected yet.');showPage('library')});
+function renderLibrary(){const root=$('library');root.innerHTML='';if(!projects.length){root.innerHTML='<div class="empty" style="grid-column:1/-1"><b>No projects yet</b>Prepare a video request and save it here.</div>';return}projects.forEach(p=>{const card=document.createElement('article');card.className='libcard';const thumb=document.createElement('div');thumb.className='libthumb';thumb.textContent='VIDEO BRIEF · '+p.ratio;const body=document.createElement('div');body.className='libbody';const title=document.createElement('b');title.textContent=p.prompt;const meta=document.createElement('small');meta.textContent=p.model+' · '+p.duration+' sec · '+p.quality+' · '+p.created;const del=document.createElement('button');del.className='btn ghost';del.style.marginTop='12px';del.textContent='Delete brief';del.addEventListener('click',()=>{projects=projects.filter(x=>x.id!==p.id);persist();renderLibrary();toast('Project brief deleted')});body.append(title,meta,del);card.append(thumb,body);root.append(card)})}
+function persist(){try{localStorage.setItem('cloudreel-projects',JSON.stringify(projects))}catch(e){}}
+try{projects=JSON.parse(localStorage.getItem('cloudreel-projects')||'[]');if(!Array.isArray(projects))projects=[]}catch(e){projects=[]}renderLibrary();updateSummary();
+$('creatorPlan').addEventListener('click',()=>toast('Billing must be connected before subscriptions can be sold.'));
+$('studioPlan').addEventListener('click',()=>toast('Billing must be connected before subscriptions can be sold.'));
 </script>
 </body>
 </html>
